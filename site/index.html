@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Threshold checks venue access evidence before your event.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="icon" href="./threshold.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Threshold — Venue Access Desk</title>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="top page">
+    <a class="brand" href="./"><img src="./threshold.svg" alt="" width="32" height="32">Threshold<span> / </span><small>Venue access desk</small></a>
+    <nav aria-label="Main"><a href="#desk">Evidence desk</a><a href="#assistant">Assistant ↗</a></nav>
+  </header>
+  <main class="page">
+    <section class="hero" aria-labelledby="headline">
+      <svg aria-hidden="true" class="hero-drawing" viewBox="0 0 470 255" fill="none">
+        <defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" stroke="#c0addf" opacity=".27"/></pattern></defs>
+        <path fill="url(#grid)" d="M0 0h470v255H0z"/>
+        <path d="M82 216V38H384V216H82Z M82 112H208V38 M208 179V216 M276 38V126H384 M208 179H330V126 M330 179H384 M82 149H140V216" stroke="#d6c5ee" opacity=".53" stroke-width="2"/>
+        <path d="M30 216H111V131H244V86H330" stroke="#efdbff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>
+        <circle cx="330" cy="86" r="11" fill="#ebdaff"/><circle cx="330" cy="86" r="4" fill="#543981"/>
+        <path d="M398 54h31m-15-15v30m-14 135h30m-15-15v30" stroke="#d6c5ee" opacity=".53"/>
+      </svg>
+      <div class="hero-copy"><p class="eyebrow">FIELD GUIDE / 01</p><h1 id="headline">Know before<br>you book.</h1>
+        <p>Match your event’s access needs to venue evidence. Walk away with specific questions, not a vague “accessible” label.</p>
+      </div>
+      <span class="hero-caption">FIG 01 &nbsp; / &nbsp; A ROUTE IS MORE THAN A DOOR</span>
+    </section>
+    <aside class="sample-note"><span aria-hidden="true">◈</span> <strong>Sample directory</strong> <span>These venues and source excerpts are fictional. Use this desk to try the workflow, not to make a real booking.</span></aside>
+    <section class="desk" id="desk" aria-labelledby="desk-title">
+      <div class="controls">
+        <div class="section-num">01 / SET YOUR REQUIREMENTS</div>
+        <h2 id="desk-title">Access needs</h2>
+        <p>Choose the conditions your event needs.</p>
+        <fieldset id="needs"><legend class="sr-only">Access requirements</legend></fieldset>
+        <div class="section-num control-next">02 / SELECT A VENUE</div>
+        <fieldset id="venues"><legend class="sr-only">Sample venues</legend></fieldset>
+      </div>
+      <article class="report" aria-labelledby="report-title">
+        <div class="report-head">
+          <div class="section-num">EVIDENCE REPORT</div><span id="outcome" class="badge"></span>
+          <h2 id="report-title">Cedar Hall</h2><p id="report-subtitle"></p>
+        </div>
+        <div id="report-rows" class="report-rows" aria-live="polite"></div>
+        <div class="report-foot"><button type="button" id="download">Download access brief <span aria-hidden="true">↓</span></button><span>Markdown · saved to your device</span></div>
+      </article>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-title">
+      <div class="section-num">03 / ASK THE AGENT NETWORK</div>
+      <h2 id="assistant-title">Dig into the evidence.</h2>
+      <p>Ask for a comparison or a checklist. The assistant calls the same evidence tools as the desk.</p>
+      <p class="assistant-note" id="assistant-status" role="status">Loading assistant…</p>
+      <div id="agent-app"></div>
+    </section>
+  </main>
+  <footer class="page"><span>Threshold / Venue access desk</span><a href="./threshold.network.json">Inspect the agent network ↗</a></footer>
+</body>
+</html>

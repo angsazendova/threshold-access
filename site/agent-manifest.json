@@ -1,0 +1,33 @@
+{
+  "brand": "Threshold",
+  "networks": [
+    {
+      "name": "threshold",
+      "front_man": "access_guide",
+      "hocon": "./threshold.network.json",
+      "description": "Inspect fictional venue access evidence, compare venue fit, and identify what organizers must verify.",
+      "sample_queries": [
+        "Can I use Cedar Hall if I need a step-free route and a hearing loop?",
+        "Compare the sample venues for a step-free route and a quiet break space.",
+        "What should I ask Orchard Library if a hearing loop is non-negotiable?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [] },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "threshold", "front_man": "access_guide", "available": false, "reason": "Static browser site; no MCP server is hosted." },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "threshold", "front_man": "access_guide", "aliases": ["threshold", "access_guide"], "url": "threshold" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "theme": { "primary": "#583c7f" },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["read_demo_directory", "assess_venue_evidence"] }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "threshold",
+      "front_man": "access_guide",
+      "aliases": [
+        "threshold",
+        "access_guide"
+      ],
+      "url": "threshold"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

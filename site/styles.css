@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light;
+  --ink: #27203c;
+  --muted: #615970;
+  --line: #e7e0ed;
+  --paper: #f9f7fb;
+  --purple: #583c7f;
+  --ns-primary: #583c7f;
+  --ns-accent: #66428f;
+  font: 15px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #7749ae; outline-offset: 3px; }
+.page { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.top { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top a, footer a { text-decoration: none; }
+.top a:hover, footer a:hover { text-decoration: underline; }
+.brand { display: flex; gap: 10px; align-items: center; font-size: 18px; font-weight: 780; letter-spacing: -.03em; }
+.brand span, .brand small { color: var(--muted); }
+.brand small, nav { font-size: 13px; font-weight: 650; letter-spacing: 0; }
+nav { display: flex; align-items: center; gap: 24px; }
+.hero { position: relative; overflow: hidden; isolation: isolate; min-height: 300px; border-radius: 22px; background: #382457; color: #faf4ff; }
+.hero-drawing { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 52%; height: 100%; background: #483168; }
+.hero-copy { padding: 30px 42px 34px; max-width: 49%; }
+.eyebrow, .section-num, .hero-caption, .source { font: 700 11px/1.4 ui-monospace, monospace; letter-spacing: .11em; }
+.eyebrow { color: #dfc9ff; margin: 0 0 12px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: Georgia, serif; letter-spacing: -.045em; font-weight: 500; }
+h1 { font-size: clamp(52px, 7vw, 80px); line-height: .89; }
+.hero-copy > p:last-child { color: #efe3ff; max-width: 36ch; margin-top: 16px; }
+.hero-caption { position: absolute; right: 20px; bottom: 14px; color: #e8d8ff; }
+.sample-note { display: flex; align-items: baseline; gap: 10px; padding: 14px 2px; color: var(--muted); font-size: 13px; }
+.sample-note span:first-child, .sample-note strong { color: var(--purple); }
+.sample-note strong { flex-shrink: 0; }
+.desk { display: grid; grid-template-columns: minmax(225px, .8fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+.controls, .report, .assistant { border: 1px solid var(--line); background: white; border-radius: 18px; }
+.controls { padding: 22px; }
+.section-num { color: var(--purple); }
+.control-next { margin: 19px 0 8px; }
+h2 { font-size: 38px; line-height: 1; }
+.controls h2, .assistant h2 { margin-top: 6px; }
+.controls > p, .assistant > p { color: var(--muted); margin-top: 8px; }
+fieldset { min-width: 0; padding: 0; margin: 10px 0 0; border: 0; display: grid; gap: 6px; }
+.option { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.option:has(input:checked) { background: #f4edfc; border-color: #d8c6ee; }
+.option input { accent-color: var(--purple); width: 16px; height: 16px; margin: 0; }
+.option-text { display: grid; line-height: 1.33; }
+.option-text strong { font-size: 13px; }
+.option-text small { font-size: 11px; color: var(--muted); }
+.venue-mark { display: grid; place-items: center; width: 27px; height: 27px; background: #eaddf6; color: var(--purple); font: 700 10px ui-monospace, monospace; border-radius: 7px; }
+.report { overflow: hidden; }
+.report-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px; background: #f1eaf8; padding: 21px 24px; }
+.report-head h2, .report-head p { grid-column: 1 / -1; }
+.report-head p { font-size: 13px; color: var(--muted); }
+.report-row { padding: 13px 24px; border-bottom: 1px solid var(--line); }
+.row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.report-row h3 { font-size: 15px; }
+.report-row > p { color: var(--muted); font-size: 13px; margin: 5px 0 2px; }
+.source { color: var(--muted); font-size: 9px; }
+.report-row .question { color: #593a7e; background: #f7f2fc; border-left: 2px solid #bea0dd; padding: 6px 9px; margin-top: 7px; }
+.badge { width: fit-content; border-radius: 999px; white-space: nowrap; padding: 3px 9px; font-size: 11px; font-weight: 750; background: #ede8f2; color: #534563; }
+.badge[data-status="confirmed"], .badge[data-status="matched"] { background: #e5f1e9; color: #24573c; }
+.badge[data-status="verify"], .badge[data-status="conflict"] { background: #faecd0; color: #6d4512; }
+.badge[data-status="barrier"] { background: #f9e5e8; color: #832840; }
+.report-foot { display: flex; flex-wrap: wrap; gap: 8px 13px; align-items: center; padding: 15px 24px; }
+.report-foot button { display: inline-flex; align-items: center; gap: 10px; padding: 7px 11px; border: 1px solid var(--purple); border-radius: 8px; background: white; color: var(--purple); font-size: 13px; font-weight: 750; }
+.report-foot button:hover:not(:disabled) { background: #f4edfc; }
+.report-foot button:disabled { opacity: .55; cursor: default; }
+.report-foot > span, .empty { color: var(--muted); font-size: 12px; }
+.empty { padding: 24px; border-bottom: 1px solid var(--line); }
+.assistant { margin: 24px 0; padding: 24px; scroll-margin-top: 16px; }
+.assistant > .assistant-note { font-size: 13px; margin-bottom: 14px; }
+footer { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0 25px; color: var(--muted); font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 720px) {
+  .page { width: calc(100% - 24px); }
+  .desk { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .hero-copy { padding: 24px; max-width: none; }
+  .hero-copy > p:last-child { background: #382457; border-radius: 4px; }
+  .hero-drawing { width: 54%; opacity: .45; }
+  .hero-caption { font-size: 9px; }
+  nav { gap: 12px; }
+  .brand span, .brand small { display: none; }
+  .sample-note { flex-wrap: wrap; gap: 3px 8px; }
+  .controls, .assistant { padding: 17px; }
+  .report-head, .report-row, .report-foot { padding-inline: 16px; }
+}
+@media (max-width: 370px) {
+  nav a:first-child { display: none; }
+}
