@@ -6,7 +6,7 @@
 
 **Built with:** JavaScript, HTML, CSS, Neuro SAN, HOCON, Open Agentic Web, GitHub Pages
 
-**Try it out:** https://angsazendova.github.io/threshold-access/ (planned; deployment not verified)
+**Try it out:** https://angsazendova.github.io/threshold-access/
 
 **Source code:** https://github.com/angsazendova/threshold-access
 
@@ -72,7 +72,5 @@ The following files are in the local `evidence/` directory and are intentionally
 
 ## Submission checklist
 
-- Verify the live GitHub Pages URL, public network and discovery files, partner/CORS check, and
-  official Chrome Stage 1 conformance. Replace the deployment status note above once verified.
 - Paste the project fields and story, add the official demo URL, and upload at least one
   screenshot to the [Devpost challenge](https://cognizant-agenticweb.devpost.com/).
