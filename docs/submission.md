@@ -1,34 +1,78 @@
 # Open Agentic Web Challenge submission draft
 
-## Threshold · Venue Access Desk
+**Project name:** Threshold · Venue Access Desk
 
-An “accessible” label is too vague for an organizer to act on. Threshold checks specific
-requirements—such as a step-free route or hearing loop—against individual evidence excerpts.
-It separates confirmed evidence, documented barriers, conflicting statements and missing
-information. It then turns each gap into a venue question and exports a local Markdown brief.
-The directory is fictional: the application demonstrates a decision workflow, not the
-accessibility of a real venue.
+**Tagline:** Know what’s documented and what to ask before you book a venue.
 
-The optional assistant runs the published Neuro SAN network in the browser. The access guide
-delegates cross-venue comparisons and conflicts to an evidence auditor. Both use the same rules
-as the evidence desk, not a second model’s guess about the facts. Other conforming agent sites
-can call the network and use the public sample-data reads. There is no account required for the
-desk, no publisher inference bill, and no venue is booked or contacted.
+**Built with:** JavaScript, HTML, CSS, Neuro SAN, HOCON, Open Agentic Web, GitHub Pages
 
-Planned public project: `https://angsazendova.github.io/threshold-access/`
+**Try it out:** https://angsazendova.github.io/threshold-access/ (planned; deployment not verified)
 
-## Demo plan (about 1:35)
+**Source code:** https://github.com/angsazendova/threshold-access
 
-| Time | Browser view | Entrant narration prompt |
-| --- | --- | --- |
-| 0:00–0:13 | Landing page and sample-directory notice | A general access label is not enough to plan an event. Explain that these venues are fictional. |
-| 0:13–0:38 | Cedar Hall report: step-free route, quiet space, conflicting hearing-loop sources | Show why a documented route does not resolve the loop conflict. Point to both source labels and the exact follow-up. |
-| 0:38–0:56 | Switch to The Loom Studio, then download the brief | Contrast a documented stair barrier with missing information. Show that the brief saves locally and contacts nobody. |
-| 0:56–1:24 | Assistant: request a venue comparison using a verified tool-capable model | Show the guide and evidence auditor using the same public data, then point to the returned evidence and questions. Keep settings and credentials off screen. |
-| 1:24–1:35 | Public network link and close | Explain that compatible websites can call Threshold’s public evidence functions. |
+**Official Devpost demo:** https://youtu.be/B66hseaNLfU — 1:36, narrated by the entrant in
+Indonesian with English subtitles.
 
-The [Devpost overview](https://cognizant-agenticweb.devpost.com/) says the video must include
-the entrant explaining the project, **not AI generated**. Submit only an entrant-narrated cut
-with footage from a working browser, under two minutes. Upload it publicly to YouTube and add
-the link, at least one screenshot, the public site URL, and the project description on Devpost.
-Do not use unauthorized logos, music, or other copyrighted material.
+## Project story
+
+### Inspiration
+
+An “accessible” label can’t tell an event organizer whether the route to the actual room has
+steps, whether the hearing loop works, or whether there’s a separate quiet space. A missing
+answer shouldn’t be treated as a yes or a no. Threshold helps organizers turn that uncertainty
+into specific questions they can ask before booking.
+
+### What it does
+
+Choose access requirements and compare three fictional venues. Threshold shows what the source
+documents confirm, where they conflict, what barriers they identify, and what they leave
+unanswered. For example, when Cedar Hall’s access guide lists a hearing loop but its room sheet
+says it’s unavailable, Threshold shows both sources and gives the organizer a question to ask
+the venue. The organizer can download a Markdown brief with the evidence and follow-up questions.
+Threshold doesn’t contact or book venues, and the examples don’t certify any real location.
+
+### How we built it
+
+The evidence desk and Markdown export run in the browser without an account or a model. The
+optional assistant runs a published Neuro SAN agent network in the browser using the visitor’s
+selected tool-capable model. The access guide hands comparisons and contradictions to an evidence
+auditor. Both agents call the same read-only evidence functions as the desk, and compatible agent
+sites can use the published network to read the same sample data. The recorded demo disclosed its
+scripted local model; the browser agents and evidence tools ran during the recording.
+
+### Challenges we ran into
+
+A quiet room and a step-free route are independent requirements: one can’t cancel out a barrier
+to the other. We made evidence assessment deterministic so the desk and the assistant distinguish
+missing information, contradictions and barriers the same way.
+
+### Accomplishments that we're proud of
+
+The evidence desk, optional assistant and downloadable brief all point back to the same source
+excerpts. The core workflow works with no model, and the agent network exposes only read-only
+access to fictional sample evidence.
+
+### What we learned
+
+Showing a contradiction is more useful than generating a confident recommendation. Showing
+exactly what to ask gives the organizer a next step without pretending to verify a venue.
+
+### What's next for Threshold
+
+Test the workflow with event organizers and accessibility reviewers, and explore ways to record
+when and under what conditions a venue’s access details were verified.
+
+## Screenshots to upload
+
+The following files are in the local `evidence/` directory and are intentionally excluded from Git:
+
+- `evidence/threshold-overview.png` — evidence desk and fictional venue notice (cover image).
+- `evidence/threshold-barrier.png` — the documented stair barrier at The Loom Studio.
+- `evidence/threshold-assistant.png` — the browser assistant and evidence comparison.
+
+## Submission checklist
+
+- Verify the live GitHub Pages URL, public network and discovery files, partner/CORS check, and
+  official Chrome Stage 1 conformance. Replace the deployment status note above once verified.
+- Paste the project fields and story, add the official demo URL, and upload at least one
+  screenshot to the [Devpost challenge](https://cognizant-agenticweb.devpost.com/).

@@ -1,5 +1,10 @@
 # Threshold · Venue Access Desk
 
+Threshold: venue access evidence desk, an Agentic Web app for the Open Agentic Web Challenge.
+
+[Official Devpost demo on YouTube](https://youtu.be/B66hseaNLfU) (1:36, entrant narration in
+Indonesian with English subtitles).
+
 A static-first tool for event organizers who need to verify specific conditions before choosing
 a venue. Select requirements to see documented matches, barriers, missing records and conflicting
 claims separately. Download a Markdown brief with the source excerpts and the exact questions to
@@ -37,7 +42,7 @@ see [runtime attribution](site/runtime/README.md) and [Apache 2.0 license](LICEN
 
 ## Deployment
 
-Proposed public repository: `angsazendova/threshold-access`. Choose **GitHub Actions** under
+Public repository: [`angsazendova/threshold-access`](https://github.com/angsazendova/threshold-access). Choose **GitHub Actions** under
 Settings → Pages. The included workflow publishes only `site/` on every push to `main`.
 The expected project URL is `https://angsazendova.github.io/threshold-access/`. No secrets or
 server are needed. The browser runtime never loads coded-tool workers on this site; no such
